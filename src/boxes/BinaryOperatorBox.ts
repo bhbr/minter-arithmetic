@@ -2,7 +2,7 @@
 import { NumberBox } from './NumberBox.js'
 import { NumberListBox } from './NumberListBox.js'
 import { NumberInputBox } from '../InputBox/NumberInputBox.js'
-import { Linkable, Circle, TextLabel, Color, log, ScreenEventHandler, DependencyLink } from '@bhbr/minter'
+import { Linkable, Circle, TextLabel, Color, log, DependencyLink } from '@bhbr/minter'
 
 type operatorString = '+' | '–' | '&times;' | '/' | '<' | '≤' | '>' | '≥' | '=' | '≠' 
 
@@ -82,8 +82,7 @@ export class BinaryOperatorBox extends Linkable {
 		this.insertBehind(this.operatorSign, this.inputList)
 		if (this.valueBox instanceof NumberBox) {
 			this.valueBox.inputElement.disabled = true
-			this.valueBox.inputElement.value = ''
-			this.valueBox.sensor.screenEventHandler = ScreenEventHandler.Parent
+			this.valueBox.inputElement.value = 'parent'
 		} else if (this.valueBox instanceof NumberListBox) {
 			this.valueBox.scroll.update({ list: [] })
 		}
@@ -111,7 +110,7 @@ export class BinaryOperatorBox extends Linkable {
 			this.createOutputVariable('mean')
 			this.outputProperties[0]['displayName'] == 'list'
 			this.outputList.linkOutlets[0].label.update({ text: 'list' })
-			this.valueBox.sensor.screenEventHandler = ScreenEventHandler.Parent
+			this.valueBox.eventHandler = 'parent'
 		} else if (this.valueType == 'Array<number>' && newType == 'number') {
 			this.remove(this.valueBox)
 			this.removeOutputVariable('length')

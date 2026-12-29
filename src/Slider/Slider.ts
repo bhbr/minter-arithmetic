@@ -1,5 +1,5 @@
 
-import { Linkable, getPaper, getSidebar, log, Color, TextLabel, eventVertex, ScreenEvent, ScreenEventHandler, isTouchDevice, Rectangle, DependencyLink } from '@bhbr/minter'
+import { Linkable, getPaper, getSidebar, log, Color, TextLabel, screenEventVertex, ScreenEvent, isTouchDevice, Rectangle, DependencyLink } from '@bhbr/minter'
 import { vertex, vertexSubtract } from '@bhbr/affr2'
 import { NumberInputBox } from '../InputBox/NumberInputBox.js'
 import { VariableNameBox } from './VariableNameBox.js'
@@ -89,7 +89,7 @@ between a min (0 for now) and max (1 for now) value via scrubbing.
 			strokeColor: Color.white(),
 			fillColor: Color.black(),
 			barFillColor: Color.gray(0.5),
-			screenEventHandler: ScreenEventHandler.Self,
+			eventHandler: 'self',
 			precision: 3
 		}
 	}
@@ -247,12 +247,12 @@ between a min (0 for now) and max (1 for now) value via scrubbing.
 	}
 
 	onPointerDown(e: ScreenEvent) {
-		this.scrubStartingPoint = eventVertex(e)
+		this.scrubStartingPoint = screenEventVertex(e)
 		this.valueBeforeScrubbing = this.value
 	}
 
 	onPointerMove(e: ScreenEvent) {
-		let scrubVector: vertex = vertexSubtract(eventVertex(e), this.scrubStartingPoint)
+		let scrubVector: vertex = vertexSubtract(screenEventVertex(e), this.scrubStartingPoint)
 		var newValue = this.valueBeforeScrubbing - scrubVector[1]/this.height * (this.max - this.min)
 		newValue = Math.max(Math.min(newValue, this.max), this.min)
 		newValue = Math.round(newValue * 10**this.precision) / 10**this.precision

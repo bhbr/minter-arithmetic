@@ -1,6 +1,6 @@
 
 import { Slider } from '../Slider/Slider.js'
-import { ScreenEvent, eventVertex, MGroup, Line, log } from '@bhbr/minter'
+import { MGroup, Line, log } from '@bhbr/minter'
 
 export class Stepper extends Slider {
 

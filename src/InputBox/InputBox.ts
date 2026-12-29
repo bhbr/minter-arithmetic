@@ -1,5 +1,5 @@
 
-import { Rectangle, TextLabel, Color, Mobject, log, getPaper, getSidebar, ScreenEvent, ScreenEventHandler, isTouchDevice, SidebarButton, DependencyLink, DraggingCreator } from '@bhbr/minter'
+import { Rectangle, TextLabel, Color, Mobject, log, getPaper, getSidebar, ScreenEvent, isTouchDevice, SidebarButton, DependencyLink, DraggingCreator } from '@bhbr/minter'
 import { vertex } from '@bhbr/affr2'
 
 const BOX_HEIGHT: number = 30
@@ -9,6 +9,7 @@ export class InputBox extends Mobject {
 	label: TextLabel
 	labelPlacement: 'top' | 'left'
 	inputElement: HTMLInputElement
+	inputFontSize: number
 	inputWidth: number
 	background: Rectangle
 	labelGap: number
@@ -28,12 +29,13 @@ export class InputBox extends Mobject {
 				strokeWidth: 0
 			}),
 			inputElement: document.createElement('input'),
+			inputFontSize: 16,
 			inputWidth: 60,
 			frameWidth: 120,
 			frameHeight: BOX_HEIGHT,
 			strokeWidth: 0,
 			labelGap: 5,
-			screenEventHandler: ScreenEventHandler.Self,
+			eventHandler: 'self',
 			labelPlacement: 'left'
 		}
 	}
@@ -79,9 +81,28 @@ export class InputBox extends Mobject {
 		})
 	}
 
+	get labelFont(): string {
+		return this.label.font
+	}
+
+	set labelFont(newValue: string) {
+		this.label.update({
+			font: newValue
+		})
+	}
+	get labelFontSize(): number {
+		return this.label.fontSize
+	}
+
+	set labelFontSize(newValue: number) {
+		this.label.update({
+			fontSize: newValue
+		})
+	}
+
 	focus() {
 		super.focus()
-		this.inputElement.focus()
+		this.inputElement.focus({ preventScroll: true })
 		document.addEventListener('keydown', this.boundKeyPressed)
 	}
 
@@ -122,7 +143,7 @@ export class InputBox extends Mobject {
 		this.inputElement.style.backgroundColor = 'rgba(50, 50, 50, 1)'
 		this.inputElement.style.textAlign = 'center'
 		this.inputElement.style.verticalAlign = 'center'
-		this.inputElement.style.fontSize = '16px'
+		this.inputElement.style.fontSize = `${this.inputFontSize}px`
 		this.inputElement.style.border = 'none'
 		this.inputElement.style.outline = 'none'
 
@@ -152,7 +173,9 @@ export class InputBox extends Mobject {
 			anchor: [this.labelWidth + this.labelGap, 0]
 		})
 		this.label.update({
-			frameHeight: this.frameHeight
+			frameHeight: this.frameHeight,
+			font: this.labelFont,
+			fontSize: this.labelFontSize
 		})
 		this.boundKeyPressed = this.keyPressed.bind(this)
 		document.addEventListener('keyup', this.boundActivateKeyboard)
@@ -164,8 +187,11 @@ export class InputBox extends Mobject {
 		this.inputElement.blur()
 		getPaper().activeKeyboard = true
 		if (!isTouchDevice) {
-			for (let button of getSidebar().buttons) {
-				button.activeKeyboard = true
+			let sidebar = getSidebar()
+			if (sidebar) {
+				for (let button of sidebar.buttons) {
+					button.activeKeyboard = true
+				}
 			}
 		}
 		this.updateOnReturn()
@@ -201,6 +227,7 @@ export class InputBox extends Mobject {
 
 		let newLabelWidth = args['labelWidth']
 		let newInputWidth = args['inputWidth']
+		let newInputFontSize = args['inputFontSize']
 		if (newLabelWidth !== undefined) {
 			this.inputElement.style.left = `${newLabelWidth + this.labelGap}px`;
 		}
@@ -213,6 +240,9 @@ export class InputBox extends Mobject {
 		if (newInputWidth !== undefined) {
 			this.inputElement.style.width = `${newInputWidth}px`
 		}
+		if (newInputFontSize !== undefined) {
+			this.inputElement.style.fontSize = `${newInputFontSize}px`
+		}
 		super.update(args, redraw)
 		if (args['value'] !== undefined) {
 			this.inputElement.textContent = `${args['value']}`
@@ -221,7 +251,6 @@ export class InputBox extends Mobject {
 			anchor: [this.labelWidth + this.labelGap, 0],
 			inputWidth: newInputWidth ?? this.inputWidth
 		}, redraw)
-
 	}
 
 }

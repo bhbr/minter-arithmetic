@@ -1,5 +1,5 @@
 
-import { Rectangle, TextLabel, Color, Linkable, log, getPaper, getSidebar, ScreenEvent, ScreenEventHandler, isTouchDevice, SidebarButton, DependencyLink, DraggingCreator, prettyPrint } from '@bhbr/minter'
+import { Rectangle, TextLabel, Color, Linkable, log, getPaper, getSidebar, ScreenEvent, isTouchDevice, SidebarButton, DependencyLink, DraggingCreator, prettyPrint } from '@bhbr/minter'
 import { vertex } from '@bhbr/affr2'
 
 export class NumberBox extends Linkable {
@@ -24,7 +24,7 @@ export class NumberBox extends Linkable {
 			frameWidth: 80,
 			frameHeight: 40,
 			strokeWidth: 0.0,
-			screenEventHandler: ScreenEventHandler.Self,
+			eventHandler: 'self',
 			value: NaN,
 			returnHasBeenPressedBeforeBlur: false
 		}
